@@ -19,8 +19,8 @@ function Main {
 
     # Remove sub-skills
     $subSkills = @(
-        "skill-forge-build", "skill-forge-convert", "skill-forge-evolve",
-        "skill-forge-plan", "skill-forge-publish", "skill-forge-review"
+        "skill-forge-benchmark", "skill-forge-build", "skill-forge-convert", "skill-forge-eval",
+        "skill-forge-evolve", "skill-forge-plan", "skill-forge-publish", "skill-forge-review"
     )
     foreach ($skill in $subSkills) {
         $skillPath = Join-Path $SkillDir $skill
@@ -31,7 +31,10 @@ function Main {
     }
 
     # Remove agents
-    $agents = @("skill-forge-architect", "skill-forge-writer", "skill-forge-validator", "skill-forge-converter")
+    $agents = @(
+        "skill-forge-analyzer", "skill-forge-architect", "skill-forge-comparator", "skill-forge-converter",
+        "skill-forge-executor", "skill-forge-grader", "skill-forge-validator", "skill-forge-writer"
+    )
     foreach ($agent in $agents) {
         $agentPath = Join-Path $AgentDir "$agent.md"
         if (Test-Path $agentPath) {
